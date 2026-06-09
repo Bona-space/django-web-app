@@ -8,7 +8,14 @@
     <title>merchex</title>
     <link rel="stylesheet" href="{% static 'listings/styles.css' %}">
 </head>
-
+<nav>
+    <a href="{% url 'band-list' %}">Groupes</a>
+    <a href="{% url 'about-us' %}">About-us</a>
+    <a href="{% url 'article-list' %}">Articles</a>
+    <a href="{% url 'contact-us' %}">Contact-us</a>
+   
+    
+</nav>
 {% block content %}{% endblock %}
 <body>
     

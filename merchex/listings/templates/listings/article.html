@@ -1,22 +1,13 @@
- <!DOCTYPE html>
- <html lang="en">
- <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>articles</title>
- </head>
- <body>
-      <h1>articles</h1> 
-      <p>voici {{ listings|length }} articles diponibles</p>
-      <div>
-            {% for listing in listings%}
-            <div>{{listing.title}}</div>
-            {% endfor %}
-      </div> 
-    
- </body>
- </html>        
+   {% extends "listings/base.html" %}
+
+     {% block content %}
+
+    <h1>voici les {{listings|length}} articles sont disponible</h1> 
+    {% for listing in listings %}
+    <li><a href="{% url 'article-detail' listing.pk %}">{{listing.title}}</a></li>
+    {% endfor %}
          
+    {% endblock content %}
        
                         
                         

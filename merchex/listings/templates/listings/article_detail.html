@@ -1,0 +1,24 @@
+{% extends "listings/base.html" %}
+
+    {% block content %}
+        <h2>voici la liste des articles</h2>
+        <ul>
+            <li>Title: {{listing.title}}</li>
+            <li>Description:{{listing.description}}</li>
+            <li>vendu:{{listing.sold|yesno}}</li>
+            <li>year:{{listing.year}}</li>
+            <li>type :{{listing.type}}</li>
+            <li>band: {{listing.band}}</li>
+        
+        <a href="{% url 'article-list' %}">retour a la page des articles </a>
+
+    {% endblock %}
+    title
+description
+sold
+year
+type
+band
+
+
+   
