@@ -1,0 +1,16 @@
+   {% extends "listings/base.html" %}
+
+     {% block content %}
+    <h2>delete article</h2>
+   
+
+<p>Etes-vous sûr de vouloir supprimer article: {{article.name }} ?</p>
+
+<form action="" method="post">
+{% csrf_token %}
+<input type="submit" value="Supprimer">
+</form>
+<a href="{% url 'article-list' %}">annuler</a>
+
+{% endblock content %}
+  

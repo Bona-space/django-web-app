@@ -3,8 +3,11 @@
      {% block content %}
 
     <h1>Groupes</h1> 
+    <a href="{% url 'band-add'%}">ajouter votre Band</a>
     {%for band in bands%}
-    <li><a href="{% url 'band-detail' band.id %}">{{band.name}}</a></li>
+    <li><a href="{% url 'band-detail' band.pk %}">{{band.name}}</a></li>
+   - <a href="{% url 'band-change' band.pk %}">[modifier]</a>
+     <a href="{% url 'band-delete' band.pk%}">[delete]</a>
     {% endfor %}
          
     {% endblock content %}

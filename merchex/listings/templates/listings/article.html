@@ -1,10 +1,12 @@
    {% extends "listings/base.html" %}
 
      {% block content %}
-
+     <a href="{% url 'article-add' %}">ajouter l'article</a>
     <h1>voici les {{listings|length}} articles sont disponible</h1> 
     {% for listing in listings %}
     <li><a href="{% url 'article-detail' listing.pk %}">{{listing.title}}</a></li>
+    <a href="{% url 'article-change' listing.pk %}">[modifier]</a>
+     <a href="{% url 'article-delete' listing.pk %}">[delete]</a>
     {% endfor %}
          
     {% endblock content %}

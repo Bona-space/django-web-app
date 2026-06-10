@@ -2,11 +2,14 @@
 
      {% block content %}
 
-     <h1>Contactez-nous</h1> 
-    <p> Notre contact:</p>
-    <p>Tel:+257 66 182 283</p>
-    <p>Gmail:hbbona11@gmail.com</p>
-    <p></p>
-         
+     <h1>Contactez-nous pour l'assistance</h1> 
+     <form action="" method="post" >
+      {% csrf_token %}
+
+      {{form.as_p}}
+      <input type="submit" value="soumettre">
+     </form>
+    
+   
     {% endblock content %}
   

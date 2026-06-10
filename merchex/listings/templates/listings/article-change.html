@@ -1,0 +1,12 @@
+   {% extends "listings/base.html" %}
+
+     {% block content %}
+    <h2>update the listings</h2>
+     <form action="" method="post">
+     {% csrf_token %}
+      {{form.as_p}}
+     
+    <button  type="submit">send</button>
+     </form>
+    {% endblock content %}
+  
