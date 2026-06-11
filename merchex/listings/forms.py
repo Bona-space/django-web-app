@@ -1,6 +1,7 @@
 from django import forms
 from listings.models import Band,Listing
 
+
 class ContactUsForm(forms.Form):
     name=forms.CharField(required=False)
     email=forms.EmailField()
@@ -15,3 +16,4 @@ class ListingForm(forms.ModelForm):
     class Meta:
         model=Listing
         fields='__all__'
+

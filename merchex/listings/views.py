@@ -113,3 +113,5 @@ def about(request):
 
 def mail_send(request):
     return render(request,'mail-send.html')
+
+ # =================== AUTHENTICATION===================================
