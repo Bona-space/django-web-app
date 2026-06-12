@@ -30,7 +30,7 @@ class Listing(models.Model):
     sold=models.fields.BooleanField(default=False)
     year=models.fields.IntegerField(null=True,blank=True)
     type=models.fields.CharField(choices=Type.choices,max_length=7)
-    band=models.ForeignKey(Band,null=True,on_delete=models.SET_NULL)
+    band=models.ForeignKey(Band,null=True,on_delete=models.SET_NULL,related_name='listings')
 
     def __str__(self):
         return self.title
