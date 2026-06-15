@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models,transaction
 from django.core.validators import MaxValueValidator,MinValueValidator
 
 # Create your models here.
@@ -15,8 +15,16 @@ class Band(models.Model):
                                                        MaxValueValidator(2021)])
     active=models.fields.BooleanField(default=True)
     official_homepage=models.fields.URLField(null=True,blank=True)
+
+    @transaction.atomic
     def __str__(self):
         return f"{self.name}"
+    def disable(self):
+        if self.active is False:
+            return
+        self.active=False
+        self.save()
+        self.listings.update(sold=True)
 
 class Listing(models.Model):
     class Type(models.TextChoices):

@@ -1,16 +1,36 @@
 from rest_framework.viewsets import ModelViewSet,ReadOnlyModelViewSet
-from rest_framework.response import Response
 from listings.models import Listing,Band
-from listings.serializers import BandSerializer,ListingSerialiazer
+from listings.serializers import BandListSerializer,ListingSerialiazer,BandDetailSerializer
+from rest_framework.response import Response
+from rest_framework.decorators import action
+
+
+
+# ===================== MXIN========================
+
+class MultipleSerializerMixin:
+    detail_serializer_class=None
+    def get_serializer_class(self):
+        if self.action=='retrieve' and self.detail_serializer_class is not None:
+            return self.detail_serializer_class
+        return super().get_serializer_class()
+    
 
 # =============== BAND VIEW =======================
 
+
 class BandViewSet(ReadOnlyModelViewSet):
-    serializer_class=BandSerializer
+    serializer_class=BandListSerializer
+    detail_serializer_class=BandDetailSerializer
     def get_queryset(self):
         return Band.objects.filter(active=True)
     
-  
+   
+    
+    @action(detail=True,methods=['POST'])
+    def disable(self,request,pk):
+        self.get_object().disable()
+        return Response()
 # =============== LISTING VIEV ======================
 
 class ListingViewSet(ReadOnlyModelViewSet):
@@ -23,3 +43,10 @@ class ListingViewSet(ReadOnlyModelViewSet):
         return queryset
         
 
+# =================== ADMIN==============================
+
+class AdminBandListViewSet(MultipleSerializerMixin,ModelViewSet):
+    serializer_class=BandListSerializer
+    detail_serializer_class=BandDetailSerializer
+    def get_queryset(self):
+        return Band.objects.all()
