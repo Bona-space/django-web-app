@@ -16,6 +16,7 @@ class BandListSerializer(serializers.ModelSerializer):
     def validate_name(self,value):
         if Band.objects.filter(name=value).exists():
            raise serializers.ValidationError('category already exists')
+        
         return value
     def validate(self, data):
         if data['name'] not in data['biography']:

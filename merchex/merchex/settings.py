@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -38,8 +39,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'listings',
-    'rest_framework'
+    'rest_framework',
+    'rest_framework_simplejwt'
 ]
+REST_FRAMEWORK={
+  'DEFAULT_PAGINATION_CLASS':'rest_framework.pagination.LimitOffsetPagination',
+  'PAGE_SIZE':2,
+  'DEFAULT_AUTHENTICATION_CLASS':'rest_framework_simplejwt.authentication.JWTAuthentication'
+
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -105,6 +113,14 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+SIMPLE_JWT={
+
+'TOKEN_ACCES_LIFETIME':timedelta(days=30),
+'REFRESH_TOKEN_LIFETIME':timedelta(days=1),
+
+
+}
+
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
@@ -122,7 +138,3 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS=[BASE_DIR/'static/']
-REST_FRAMEWORK={
-  'DEFAULT_PAGINATION_CLASS':'rest_framework.pagination.LimitOffsetPagination',
-  'PAGE_SIZE':2
-}

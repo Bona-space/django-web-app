@@ -3,6 +3,7 @@ from listings.models import Listing,Band
 from listings.serializers import BandListSerializer,ListingSerialiazer,BandDetailSerializer
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated,IsAdminUser
 
 
 
@@ -34,6 +35,8 @@ class BandViewSet(ReadOnlyModelViewSet):
 # =============== LISTING VIEV ======================
 
 class ListingViewSet(ReadOnlyModelViewSet):
+
+    permission_classes=[IsAuthenticated]
     serializer_class=ListingSerialiazer
     def get_queryset(self):
         queryset=Listing.objects.filter(sold=False)
@@ -48,5 +51,6 @@ class ListingViewSet(ReadOnlyModelViewSet):
 class AdminBandListViewSet(MultipleSerializerMixin,ModelViewSet):
     serializer_class=BandListSerializer
     detail_serializer_class=BandDetailSerializer
+    permission_classes=[IsAuthenticated]
     def get_queryset(self):
         return Band.objects.all()
